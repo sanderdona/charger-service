@@ -12,7 +12,6 @@ import nl.lunarcloud.domotics.chargerservice.cucumber.CallbackHandler;
 import nl.lunarcloud.domotics.chargerservice.repository.ChargeSessionRepository;
 import org.awaitility.core.ConditionTimeoutException;
 import org.eclipse.paho.client.mqttv3.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.time.Clock;
@@ -40,7 +39,6 @@ public class CommonStepDefs extends CallbackHandler {
 
     private String username = "not-an-user";
 
-    @Autowired
     public CommonStepDefs(ConfigProperties properties, ChargeSessionRepository chargeSessionRepository, Clock clock) {
         super(properties);
         this.chargeSessionRepository = chargeSessionRepository;

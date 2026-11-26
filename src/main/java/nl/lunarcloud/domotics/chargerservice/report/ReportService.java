@@ -22,7 +22,6 @@ import java.io.StringWriter;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -127,7 +126,7 @@ public class ReportService {
             Document document = Jsoup.parse(writer.toString(), "UTF-8");
             document.outputSettings().syntax(Document.OutputSettings.Syntax.xml);
 
-            Path filePath = Paths.get(fileName);
+            Path filePath = Path.of(fileName);
             Files.deleteIfExists(filePath);
             File pdfFile = filePath.toFile();
 

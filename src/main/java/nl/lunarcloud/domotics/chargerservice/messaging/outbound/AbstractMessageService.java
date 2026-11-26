@@ -1,8 +1,8 @@
 package nl.lunarcloud.domotics.chargerservice.messaging.outbound;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import nl.lunarcloud.domotics.chargerservice.common.config.ConfigProperties;
+import tools.jackson.core.JacksonException;
 
 public abstract class AbstractMessageService<T> implements MessageService<T> {
 
@@ -34,7 +34,7 @@ public abstract class AbstractMessageService<T> implements MessageService<T> {
     protected String toJson(T t) {
         try {
             return objectMapper.writeValueAsString(t);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException("Failed to map to JSON string:\n" + e.getMessage());
         }
     }

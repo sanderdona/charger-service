@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.8</version>
+		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>nl.lunarcloud.domotics</groupId>
@@ -16,23 +16,17 @@
 	<properties>
 		<java.version>21</java.version>
 		<mapstruct.version>1.6.3</mapstruct.version>
-		<openapi-generator.version>7.17.0</openapi-generator.version>
-		<jakarta.validation-api.version>3.1.1</jakarta.validation-api.version>
+		<openapi-generator.version>7.27.0</openapi-generator.version>
 		<mustache.version>0.9.14</mustache.version>
 		<jsoup.version>1.21.2</jsoup.version>
 		<flying-saucer-pdf.version>9.3.2</flying-saucer-pdf.version>
-		<mqtt.version>6.5.3</mqtt.version>
 		<paho-client.version>1.2.5</paho-client.version>
-		<projectlombok.version>1.18.42</projectlombok.version>
-		<mapstruct.version>1.6.3</mapstruct.version>
+		<projectlombok.version>1.18.48</projectlombok.version>
 		<lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
 		<swagger.version>2.2.40</swagger.version>
-		<liquibase.version>5.0.1</liquibase.version>
 		<cucumber.version>7.20.1</cucumber.version>
-		<testcontainers.version>1.21.3</testcontainers.version>
 		<json-unit-assertj.version>5.1.0</json-unit-assertj.version>
 		<rest-assured.version>5.5.6</rest-assured.version>
-		<awaitility.version>4.3.0</awaitility.version>
 		<jna-platform.version>5.18.1</jna-platform.version>
 		<jib.version>3.5.0</jib.version>
 	</properties>
@@ -47,7 +41,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -58,9 +52,16 @@
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-integration</artifactId>
+		</dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-liquibase</artifactId>
+        </dependency>
+        <dependency>
 			<groupId>org.springframework.integration</groupId>
 			<artifactId>spring-integration-mqtt</artifactId>
-			<version>${mqtt.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.paho</groupId>
@@ -74,15 +75,10 @@
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
-		<dependency>
+        <dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
 			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.liquibase</groupId>
-			<artifactId>liquibase-core</artifactId>
-			<version>${liquibase.version}</version>
 		</dependency>
 
 		<dependency>
@@ -94,7 +90,6 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>${projectlombok.version}</version>
 			<scope>provided</scope>
 		</dependency>
 
@@ -107,13 +102,12 @@
 		<!-- openapi-generator classes use this dependency -->
 		<dependency>
 			<groupId>io.swagger.core.v3</groupId>
-			<artifactId>swagger-annotations</artifactId>
+			<artifactId>swagger-annotations-jakarta</artifactId>
 			<version>${swagger.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>jakarta.validation</groupId>
 			<artifactId>jakarta.validation-api</artifactId>
-			<version>${jakarta.validation-api.version}</version>
 		</dependency>
 
 		<!-- pdf generator -->
@@ -131,6 +125,10 @@
 			<groupId>org.jsoup</groupId>
 			<artifactId>jsoup</artifactId>
 			<version>${jsoup.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.jspecify</groupId>
+			<artifactId>jspecify</artifactId>
 		</dependency>
 
 		<!-- test dependencies -->
@@ -165,19 +163,16 @@
 		<dependency>
 			<groupId>org.testcontainers</groupId>
 			<artifactId>testcontainers</artifactId>
-			<version>${testcontainers.version}</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.testcontainers</groupId>
-			<artifactId>junit-jupiter</artifactId>
-			<version>${testcontainers.version}</version>
+			<artifactId>testcontainers-junit-jupiter</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.testcontainers</groupId>
-			<artifactId>hivemq</artifactId>
-			<version>${testcontainers.version}</version>
+			<artifactId>testcontainers-hivemq</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -201,7 +196,6 @@
 		<dependency>
 			<groupId>org.awaitility</groupId>
 			<artifactId>awaitility</artifactId>
-			<version>${awaitility.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
@@ -223,10 +217,8 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.14.1</version>
+				<version>3.16.0</version>
 				<configuration>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
 					<annotationProcessorPaths>
 						<path>
 							<groupId>org.mapstruct</groupId>
@@ -244,6 +236,7 @@
 							<version>${lombok-mapstruct-binding.version}</version>
 						</path>
 					</annotationProcessorPaths>
+					<release>${java.version}</release>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -268,9 +261,10 @@
 								<useSpringController>true</useSpringController>
 								<requestMappingMode>api_interface</requestMappingMode>
 								<openApiNullable>false</openApiNullable>
-								<useSpringBoot3>true</useSpringBoot3>
 								<skipOperationExample>false</skipOperationExample>
 								<documentationProvider>source</documentationProvider>
+								<useSpringBoot4>true</useSpringBoot4>
+								<useJackson3>true</useJackson3>
 							</configOptions>
 						</configuration>
 					</execution>

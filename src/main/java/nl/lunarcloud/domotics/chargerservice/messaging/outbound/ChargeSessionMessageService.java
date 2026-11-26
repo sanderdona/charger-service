@@ -1,10 +1,9 @@
 package nl.lunarcloud.domotics.chargerservice.messaging.outbound;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import nl.lunarcloud.domotics.chargerservice.api.model.ChargeSessionApi;
 import nl.lunarcloud.domotics.chargerservice.common.config.ConfigProperties;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.integration.mqtt.support.MqttHeaders;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.GenericMessage;
@@ -16,7 +15,6 @@ import java.util.Map;
 @Service
 public class ChargeSessionMessageService extends AbstractMessageService<ChargeSessionApi> {
 
-    @Autowired
     public ChargeSessionMessageService(OutboundMessageHandler messageHandler,
                                        ObjectMapper objectMapper,
                                        ConfigProperties configProperties) {

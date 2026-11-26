@@ -1,8 +1,7 @@
 package nl.lunarcloud.domotics.chargerservice.messaging.outbound;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import nl.lunarcloud.domotics.chargerservice.common.config.ConfigProperties;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.integration.mqtt.support.MqttHeaders;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.GenericMessage;
@@ -13,7 +12,6 @@ import java.util.Map;
 @Service
 public class SimpleMessageService extends AbstractMessageService<String> {
 
-    @Autowired
     public SimpleMessageService(OutboundMessageHandler messageHandler,
                                 ObjectMapper objectMapper,
                                 ConfigProperties configProperties) {
